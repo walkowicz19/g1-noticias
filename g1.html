@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>g1 - O portal de notícias da Globo (Clone)</title>
+    <style>
+        @font-face {
+            font-family: 'Globotipo Variable';
+            src: url('5462f4c64759cc666538a326be3e6de1.woff2') format('woff2');
+            font-weight: 100 900;
+        }
+
+        @font-face {
+            font-family: 'Proxima Nova';
+            src: url('regular_1.woff2') format('woff2');
+            font-weight: normal;
+        }
+
+        @font-face {
+            font-family: 'Proxima Nova';
+            src: url('bold.woff2') format('woff2');
+            font-weight: bold;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: #f5f5f5;
+            font-family: 'Proxima Nova', Arial, sans-serif;
+            color: #333;
+        }
+
+        .navbar {
+            background-color: #C4170C;
+            height: 80px;
+            display: flex;
+            margin-top: 70px;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            color: white;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-left, .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .navbar-left { justify-content: flex-start; }
+        .navbar-right { justify-content: flex-end; }
+
+        .logo {
+            font-family: 'Globotipo Variable', sans-serif;
+            font-weight: 900;
+            font-size: 38px;
+            margin: 0 auto;
+            cursor: pointer;
+        }
+
+        .sub-navbar {
+            background-color: #ffffff;
+            height: 70px;
+            margin-top: -150px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .sub-navbar-list {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .sub-navbar-list a {
+            text-decoration: none;
+            color: #444;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .sub-navbar-list a:hover { color: #C4170C; }
+
+        .assine {
+            font-family: 'Globotipo Variable', sans-serif;
+            color: #C4170C;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .main-container {
+            max-width: 1000px;
+            margin: 30px auto;
+            margin-top: 200px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 16px;
+            padding: 10px;
+        }
+
+        .headline {
+            background-color: white;
+            border-bottom: 3px solid #C4170C;
+            overflow: hidden;
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .headline-big { grid-row: span 2; height: 500px; }
+        .headline-small { height: 242px; }
+
+        .headline img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .headline:hover img { transform: scale(1.05); }
+
+        .headline-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            color: white;
+        }
+
+        .headline h2 {
+            font-family: 'Globotipo Variable', sans-serif;
+            font-size: 26px;
+            line-height: 1.1;
+            margin-top: 5px;
+        }
+
+        .headline-small h2 { font-size: 18px; }
+
+        .chapeu {
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: bold;
+            color: #ff4d4d;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-left">
+            <span>menu ☰</span>
+        </div>
+        
+        <div class="logo">g1</div>
+        
+        <div class="navbar-right">
+            <span>busca ⌕</span>
+        </div>
+    </header>
+
+    <nav class="sub-navbar">
+        <div class="sub-navbar-list">
+            <a href="#">globo.com</a>
+            <a href="#">g1</a>
+            <a href="#">ge</a>
+            <a href="#">gshow</a>
+            <a href="#">globoplay</a>
+        </div>
+        
+        <div class="assine">
+            <span>ASSINE O GLOBO</span>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        
+        <article class="headline headline-big">
+            <img src="imagens/2026-03-01t081905z-1184975730-rc2l5ba6mv6d-rtrmadp-3-iran-crisis-larijani.jpg" alt="Larijani">
+            <div class="headline-content">
+                <span class="chapeu">Oriente Médio</span>
+                <h2>Irã confirma morte de Ali Larijani, homem-forte do regime, em meio a escalada de tensões</h2>
+            </div>
+        </article>
+
+        <article class="headline headline-small">
+            <img src="imagens/2025-12-09t131913z-278008260-rc20dia13ykl-rtrmadp-3-brazil-bolsonaro.jpg" alt="Bolsonaro">
+            <div class="headline-content">
+                <span class="chapeu">Política</span>
+                <h2>Defesa de Bolsonaro reforça pedido de prisão domiciliar ao STF</h2>
+            </div>
+        </article>
+
+        <article class="headline headline-small">
+            <img src="imagens/2025-11-18t142854z-1252187007-rc20zhadzdzn-rtrmadp-3-brazil-banco-master.jpg" alt="Banco Master">
+            <div class="headline-content">
+                <span class="chapeu">Economia</span>
+                <h2>Banco Master amplia presença no mercado e mira novos investimentos</h2>
+            </div>
+        </article>
+
+    </main>
+
+</body>
+</html>
